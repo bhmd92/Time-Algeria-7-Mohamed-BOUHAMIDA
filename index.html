@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="نظرية استدارة الزمان للباحث محمد بوحميدة">
+  <title>نظرية استدارة الزمان | محمد بوحميدة</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink: #172b3a;
+      --muted: #61717b;
+      --paper: #f6f3ec;
+      --card: #fffefa;
+      --teal: #176b68;
+      --gold: #c39b55;
+      --line: #e8e1d3;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 80% 0%, #dcebe5 0, transparent 38%),
+        var(--paper);
+      font-family: "Cairo", sans-serif;
+      line-height: 1.95;
+      top: 0 !important;
+    }
+
+    .page {
+      width: min(100% - 32px, 1000px);
+      margin: 42px auto;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(30px, 7vw, 76px);
+      color: #fff;
+      background: linear-gradient(130deg, #102c3c, #176b68);
+      border-radius: 28px;
+      box-shadow: 0 22px 60px #163c3a24;
+    }
+
+    .hero::after {
+      content: "◌";
+      position: absolute;
+      top: -100px;
+      left: 4%;
+      color: #ffffff12;
+      font: 320px Georgia, serif;
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      position: relative;
+      z-index: 1;
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 5px 14px;
+      color: #e6d2a7;
+      border: 1px solid #ffffff55;
+      border-radius: 999px;
+      font-size: .9rem;
+    }
+
+    h1, h2, h3, p {
+      margin-top: 0;
+    }
+
+    h1 {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin-bottom: 12px;
+      font-family: "Amiri", serif;
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      line-height: 1.25;
+    }
+
+    .hero-intro {
+      position: relative;
+      z-index: 1;
+      margin-bottom: 0;
+      color: #e6efec;
+      font-size: 1.1rem;
+    }
+
+    .byline {
+      position: relative;
+      z-index: 1;
+      margin-top: 20px;
+      color: #f1dfb8;
+      font-weight: 700;
+    }
+
+    #google_translate_element {
+      position: relative;
+      z-index: 2;
+      margin-top: 18px;
+    }
+
+    #google_translate_element .goog-te-gadget {
+      color: #e6efec;
+      font-family: "Cairo", sans-serif;
+    }
+
+    #google_translate_element .goog-te-gadget-simple {
+      padding: 9px 12px;
+      background: #fffefa;
+      border: 1px solid #ffffff80;
+      border-radius: 10px;
+      font-family: "Cairo", sans-serif;
+    }
+
+    #google_translate_element .goog-te-gadget-simple span {
+      color: var(--ink);
+    }
+
+    .goog-te-banner-frame {
+      display: none !important;
+    }
+
+    .today-panel {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-top: 32px;
+      padding: 22px;
+      color: var(--ink);
+      background: #fffefaee;
+      border: 1px solid #ffffff80;
+      border-radius: 20px;
+    }
+
+    .today-label {
+      margin-bottom: 3px;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .today-date {
+      margin-bottom: 8px;
+      color: var(--teal);
+      font-size: clamp(1.25rem, 3vw, 1.75rem);
+      font-weight: 800;
+    }
+
+    .past-calendar {
+      margin: 0;
+      font-size: .98rem;
+    }
+
+    .past-calendar strong {
+      color: var(--teal);
+      font-size: 1.15rem;
+    }
+
+    .live-counter {
+      order: 1;
+      padding: 14px 18px;
+      text-align: center;
+      background: #edf5f1;
+      border: 1px solid #d8e9e1;
+      border-radius: 14px;
+    }
+
+    .live-counter-label {
+      margin-bottom: 2px;
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    .live-counter-value {
+      direction: ltr;
+      color: var(--teal);
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .clocks {
+      order: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .analog-clock {
+      position: relative;
+      width: 130px;
+      height: 130px;
+      flex: 0 0 auto;
+      background: #fffefa;
+      border: 5px solid var(--teal);
+      border-radius: 50%;
+      box-shadow:
+        inset 0 0 0 3px #176b6815,
+        0 4px 15px #172b3a20;
+    }
+
+    .tick {
+      display: none;
+    }
+
+    .numeral {
+      position: absolute;
+      z-index: 4;
+      width: 22px;
+      height: 22px;
+      color: var(--ink);
+      background: #fffefa;
+      border-radius: 50%;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 22px;
+      text-align: center;
+      transform: translate(-50%, -50%);
+    }
+
+    .hand {
+      position: absolute;
+      bottom: 50%;
+      left: 50%;
+      z-index: 2;
+      border-radius: 99px;
+      transform: translateX(-50%) rotate(0deg);
+      transform-origin: 50% 100%;
+    }
+
+    .hand.hour {
+      width: 5px;
+      height: 30px;
+      background: var(--ink);
+    }
+
+    .hand.minute {
+      width: 4px;
+      height: 40px;
+      background: var(--teal);
+    }
+
+    .hand.second {
+      width: 2px;
+      height: 44px;
+      background: var(--gold);
+    }
+
+    .clock-center {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      z-index: 5;
+      width: 10px;
+      height: 10px;
+      background: var(--gold);
+      border: 2px solid #fffefa;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .digital-wrap {
+      text-align: center;
+    }
+
+    .digital-label {
+      margin-bottom: 5px;
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    .digital-clock {
+      min-width: 105px;
+      padding: 10px 12px;
+      direction: ltr;
+      color: #e6d2a7;
+      background: #102c3c;
+      border: 1px solid #ffffff25;
+      border-radius: 12px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 1px;
+    }
+
+    main {
+      display: grid;
+      gap: 22px;
+      margin-top: 24px;
+    }
+
+    .card {
+      padding: clamp(22px, 5vw, 42px);
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: 0 10px 30px #233b3710;
+    }
+
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      font-family: "Amiri", serif;
+      font-size: 2rem;
+    }
+
+    h2::before {
+      content: "";
+      width: 5px;
+      height: 30px;
+      background: var(--gold);
+      border-radius: 5px;
+    }
+
+    h3 {
+      margin-bottom: 8px;
+      color: var(--teal);
+      font-size: 1.15rem;
+    }
+
+    .formula {
+      margin: 22px 0;
+      padding: 24px;
+      color: #fff;
+      background: var(--ink);
+      border-radius: 16px;
+      text-align: center;
+      font-size: clamp(1.05rem, 3vw, 1.35rem);
+      font-weight: 700;
+    }
+
+    .formula span {
+      display: block;
+      margin-top: 8px;
+      color: #e5c989;
+    }
+
+    .example {
+      margin-top: 18px;
+      padding: 20px;
+      background: #edf5f1;
+      border-right: 4px solid var(--teal);
+      border-radius: 12px;
+    }
+
+    .example strong {
+      color: var(--teal);
+    }
+
+    .claim {
+      margin-top: 18px;
+      padding: 18px 20px;
+      background: #fbf6e9;
+      border: 1px solid #eee2c6;
+      border-radius: 14px;
+    }
+
+    .claim p:last-child {
+      margin-bottom: 0;
+    }
+
+    .author {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 24px;
+      margin: 0;
+    }
+
+    .author div {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .author dt {
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    .author dd {
+      margin: 3px 0 0;
+      font-weight: 700;
+    }
+
+    .converter-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .converter-box {
+      padding: 20px;
+      background: #edf5f1;
+      border: 1px solid #d8e9e1;
+      border-radius: 14px;
+    }
+
+    .converter-box h3 {
+      margin-bottom: 12px;
+    }
+
+    .converter-box label {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .converter-box input {
+      display: block;
+      width: 100%;
+      min-height: 46px;
+      margin-bottom: 12px;
+      padding: 9px 12px;
+      color: var(--ink);
+      background: #fffefa;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      font: inherit;
+    }
+
+    .converter-box input[type="text"] {
+      direction: ltr;
+      text-align: left;
+    }
+
+    .converter-result {
+      min-height: 2em;
+      margin: 12px 0 0;
+      color: var(--teal);
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .converter-result.error {
+      color: #a23d32;
+    }
+
+    .converter-note {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    footer {
+      padding: 24px 10px;
+      color: var(--muted);
+      text-align: center;
+      font-size: .9rem;
+    }
+
+    @media (max-width: 600px) {
+      .page {
+        margin: 18px auto;
+      }
+
+      .hero, .card {
+        border-radius: 18px;
+      }
+
+      .author,
+      .converter-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .clocks {
+        gap: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <header class="hero">
+      <span class="eyebrow">طرح فكري غير تقليدي — 10 ماي 2010</span>
+      <h1>نظرية استدارة الزمان</h1>
+      <p class="hero-intro">قراءة في اتجاه الزمن وموقع الإنسان من الماضي والحاضر.</p>
+      <div class="byline">للباحث محمد بوحميدة</div>
+
+      <div id="google_translate_element" aria-label="اختيار لغة الصفحة"></div>
+
+      <section class="today-panel" aria-label="التاريخ والعداد والساعات">
+        <div>
+          <div class="today-label">التاريخ الميلادي اليوم</div>
+          <div class="today-date" id="todayDate">جارٍ تحميل التاريخ...</div>
+          <p class="past-calendar">
+            تقويم السفر إلى الماضي:
+            <strong>6.046 مليون سنة في الماضي</strong>
+          </p>
+        </div>
+
+        <div class="live-counter">
+          <div class="live-counter-label">
+            العداد اللحظي للسفر إلى الماضي وفقًا للنظرية
+          </div>
+          <div class="live-counter-value" id="pastCounter">0.00000000</div>
+          <div class="live-counter-label">مليون سنة في الماضي</div>
+        </div>
+
+        <div class="clocks">
+          <div class="analog-clock" aria-label="ساعة تناظرية">
+            <div id="numerals"></div>
+            <div id="ticks"></div>
+            <div class="hand hour" id="hourHand"></div>
+            <div class="hand minute" id="minuteHand"></div>
+            <div class="hand second" id="secondHand"></div>
+            <div class="clock-center"></div>
+          </div>
+
+          <div class="digital-wrap">
+            <div class="digital-label">الساعة المحلية</div>
+            <div class="digital-clock" id="digitalClock">00:00:00</div>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>النسخة المختصرة</h2>
+        <p>
+          بناءً على نظرية استدارة الزمان، يقول الباحث محمد بوحميدة إن الكون بدأ
+          منذ 10 ماي 2010 بالعودة إلى الماضي بمعدل 1000 سنة عن كل يوم ميلادي.
+          ووفقًا لهذه الفرضية، لا نكون اليوم في المستقبل، بل في نقطة عميقة داخل الماضي.
+        </p>
+
+        <div class="formula">
+          عدد الأيام منذ 10 ماي 2010 × 1000
+          <span>= عدد السنوات في الماضي وفقًا للنظرية</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>النسخة المطوّلة</h2>
+
+        <p>إن الزمن كما نعرفه، وفقًا لهذه النظرية، لم يعد يسير في اتجاه واحد.</p>
+
+        <p>
+          بناءً على نظرية استدارة الزمان، يرى الباحث أن الكون دخل منذ يوم
+          10 ماي 2010 مرحلة جديدة من الاستدارة والعودة إلى الماضي، بعد أن كان
+          يسير إلى الأمام.
+        </p>
+
+        <p>
+          وتقوم النظرية على فرضية مركزية بسيطة في صياغتها، عميقة في نتائجها:
+          كل يوم ميلادي يمر يقابله 1000 سنة من العودة إلى الماضي.
+        </p>
+
+        <p>
+          وهذا يعني، بحسب النظرية، أن الفارق الزمني بين الحاضر والماضي لا يُقاس
+          بالأيام فقط، بل بآلاف السنين التي نعود بها مع مرور كل يوم.
+        </p>
+
+        <div class="example">
+          <h3>مثال: السبت 28 نوفمبر 2026</h3>
+          <p>الفارق منذ 10 ماي 2010: <strong>6,046 يومًا</strong></p>
+          <p><strong>6,046 × 1,000 = 6,046,000 سنة</strong> وفقًا للفرضية</p>
+          <p>
+            أي إن نقطة الزمن في هذا المثال تمثل، بحسب النظرية،
+            6.046 مليون سنة في الماضي.
+          </p>
+        </div>
+
+        <p>
+          إن تقويم محمد بوحميدة هو محاولة لفهم هذا المسار المقترح للزمان،
+          وربط التاريخ الميلادي الذي نعيشه بالتاريخ الذي تفترض النظرية أننا وصلنا إليه.
+        </p>
+
+        <p>
+          وهو، في طرح صاحبه، ليس مجرد حاسبة للأيام والسنين، بل دعوة للتأمل
+          في حقيقة الزمن واتجاهه ومكاننا فيه.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>المحوّلات الزمنية</h2>
+
+        <div class="converter-grid">
+          <div class="converter-box">
+            <h3>من التاريخ الميلادي إلى ملايين السنين في الماضي</h3>
+            <label for="gregorianDate">اختر التاريخ الميلادي</label>
+            <input type="date" id="gregorianDate" min="2010-05-10">
+            <p class="converter-result" id="dateToPastResult" aria-live="polite"></p>
+          </div>
+
+          <div class="converter-box">
+            <h3>من ملايين السنين في الماضي إلى التاريخ الميلادي</h3>
+            <label for="millionsInput">أدخل المقدار بملايين السنين</label>
+            <input
+              type="text"
+              id="millionsInput"
+              inputmode="decimal"
+              autocomplete="off"
+              placeholder="مثال: 6.046"
+              aria-describedby="millionsNote"
+            >
+            <p class="converter-note" id="millionsNote">
+              اكتب رقمًا صحيحًا أو قيمة فيها 3 خانات عشرية كحد أقصى.
+            </p>
+            <p class="converter-result" id="millionsToDateResult" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>نتائج مناخية وصحية بحسب الباحث</h2>
+
+        <p>
+          يشبّه الباحث الكون بقطار عملاق أنهى رحلة الذهاب يوم 10 ماي 2010،
+          وبدأ رحلة العودة عبر محطات الماضي. ويقول إن سرعة رحلة العودة تفوق
+          رحلة الذهاب بـ360 ألف مرة.
+        </p>
+
+        <p>
+          ويشبّه ذلك بالصعود إلى قمة جبل، الذي قد يستغرق أيامًا، مقابل السقوط
+          الذي قد لا يحتاج إلا إلى ثوانٍ.
+        </p>
+
+        <div class="claim">
+          <p>
+            ويطرح الباحث رأيًا مفاده أن مناخ اليوم يشبه مناخ الأرض قبل نحو
+            6 ملايين سنة، ويربط ذلك بالسفر المفترض إلى الماضي، مع إقراره بأن
+            للأنشطة البشرية دورًا في تغير المناخ، لكنه يرى أن هذا الدور ليس العامل الرئيسي.
+          </p>
+
+          <p>
+            كما يتوقع أن يسهم هذا السفر، في المستقبل القريب، في تنشيط جهاز
+            المناعة والتغلب على أمراض مستعصية كالسرطان، وفي تحسن حالة ذوي
+            الاحتياجات الخاصة.
+          </p>
+        </div>
+
+        <p>بعض الروابط الخاصة بالباحث:</p>
+        <ul>
+          <li><a href="https://bhmd92.github.io/Time-Algeria-Mohamed-BOUHAMIDA/" target="_blank" rel="noopener noreferrer">Time Algeria — 1</a></li>
+          <li><a href="https://bhmd92.github.io/Time-Algeria-2-Mohamed-BOUHAMIDA/" target="_blank" rel="noopener noreferrer">Time Algeria — 2</a></li>
+          <li><a href="https://bhmd92.github.io/Time-Algeria-3-Mohamed-BOUHAMIDA/" target="_blank" rel="noopener noreferrer">Time Algeria — 3</a></li>
+          <li><a href="https://bhmd92.github.io/Time-Algeria-4-Mohamed-BOUHAMIDA/" target="_blank" rel="noopener noreferrer">Time Algeria — 4</a></li>
+          <li><a href="https://bhmd92.github.io/Time-Algeria-5-Mohamed-BOUHAMIDA/" target="_blank" rel="noopener noreferrer">Time Algeria — 5</a></li>
+          <li><a href="https://oeis.org/search?q=Mohamed+BOUHAMIDA" target="_blank" rel="noopener noreferrer">بحث عن Mohamed BOUHAMIDA في OEIS</a></li>
+          <li><a href="https://oeis.org/A045991/a045991.pdf" target="_blank" rel="noopener noreferrer">ملف PDF للمتتالية A045991</a></li>
+          <li><a href="https://bhmd92.github.io/Pythagorian-calculator-24-cases-Mohamed-BOUHAMIDA/" target="_blank" rel="noopener noreferrer">حاسبة فيثاغورس — 24 حالة</a></li>
+          <li><a href="https://bhmd92.github.io/Diophantine-Equations-Calculator-3-Families-Mohamed-BOUHAMIDA/" target="_blank" rel="noopener noreferrer">حاسبة المعادلات الديوفانتية — 3 عائلات</a></li>
+          <li><a href="https://www.linkedin.com/in/mohamed-bouhamida-828935123/" target="_blank" rel="noopener noreferrer">صفحة الباحث على LinkedIn</a></li>
+          <li><a href="https://www.youtube.com/@mohamedbouhamidanumbertheo2772" target="_blank" rel="noopener noreferrer">قناة الباحث على YouTube</a></li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>عن واضع النظرية</h2>
+
+        <dl class="author">
+          <div>
+            <dt>الاسم</dt>
+            <dd>محمد بوحميدة • Mohamed Bouhamida</dd>
+          </div>
+
+          <div>
+            <dt>الصفة</dt>
+            <dd>باحث</dd>
+          </div>
+
+          <div>
+            <dt>مكان الميلاد</dt>
+            <dd>عين الصفراء، ولاية النعامة، الجزائر</dd>
+          </div>
+
+          <div>
+            <dt>سنة الميلاد</dt>
+            <dd>1969</dd>
+          </div>
+
+          <div>
+            <dt>تاريخ كتابة النظرية</dt>
+            <dd>ديسمبر 2011</dd>
+          </div>
+
+          <div>
+            <dt>مجال الاهتمام المذكور</dt>
+            <dd>النظريات حول الأعداد وأحداث نهاية الزمان</dd>
+          </div>
+        </dl>
+      </section>
+    </main>
+
+    <footer>
+      نظرية استدارة الزمان — 10 ماي 2010
+    </footer>
+  </div>
+
+  <script>
+    // أداة اختيار لغة الصفحة.
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement(
+        {
+          pageLanguage: "ar",
+          includedLanguages: "ar,en,fr,es,de,zh-CN,hi,ru,ja,it,sv,tr,pt,fa",
+          autoDisplay: false
+        },
+        "google_translate_element"
+      );
+    }
+
+    // إنشاء أرقام الساعة التناظرية من 1 إلى 12.
+    const numerals = document.getElementById("numerals");
+    const center = 60;
+    const radius = 43;
+
+    for (let number = 1; number <= 12; number++) {
+      const numeral = document.createElement("span");
+      numeral.className = "numeral";
+      numeral.textContent = number;
+
+      const angle = (number * 30 - 90) * Math.PI / 180;
+      numeral.style.left = `${center + Math.cos(angle) * radius}px`;
+      numeral.style.top = `${center + Math.sin(angle) * radius}px`;
+      numerals.appendChild(numeral);
+    }
+
+    const weekdays = [
+      "الأحد", "الإثنين", "الثلاثاء", "الأربعاء",
+      "الخميس", "الجمعة", "السبت"
+    ];
+
+    const months = [
+      "يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
+      "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"
+    ];
+
+    // نقطة البداية بالتوقيت المحلي: 10 ماي 2010.
+    const startDate = new Date(2010, 4, 10, 0, 0, 0);
+    const millisecondsPerDay = 24 * 60 * 60 * 1000;
+
+    function updateClocks() {
+      const now = new Date();
+
+      document.getElementById("todayDate").textContent =
+        `${weekdays[now.getDay()]} ${now.getDate()} ` +
+        `${months[now.getMonth()]} ${now.getFullYear()}`;
+
+      const hours = now.getHours();
+      const minutes = now.getMinutes();
+      const seconds = now.getSeconds();
+
+      document.getElementById("digitalClock").textContent =
+        [hours, minutes, seconds]
+          .map(value => String(value).padStart(2, "0"))
+          .join(":");
+
+      const hourAngle = ((hours % 12) + minutes / 60) * 30;
+      const minuteAngle = (minutes + seconds / 60) * 6;
+      const secondAngle = seconds * 6;
+
+      document.getElementById("hourHand").style.transform =
+        `translateX(-50%) rotate(${hourAngle}deg)`;
+
+      document.getElementById("minuteHand").style.transform =
+        `translateX(-50%) rotate(${minuteAngle}deg)`;
+
+      document.getElementById("secondHand").style.transform =
+        `translateX(-50%) rotate(${secondAngle}deg)`;
+
+      const elapsedDays = Math.max(
+        0,
+        (now.getTime() - startDate.getTime()) / millisecondsPerDay
+      );
+
+      document.getElementById("pastCounter").textContent =
+        (elapsedDays * 0.001).toFixed(8);
+    }
+
+    function showResult(element, message, isError = false) {
+      element.textContent = message;
+      element.classList.toggle("error", isError);
+    }
+
+    const dateInput = document.getElementById("gregorianDate");
+    const dateResult = document.getElementById("dateToPastResult");
+    const millionsInput = document.getElementById("millionsInput");
+    const millionsResult = document.getElementById("millionsToDateResult");
+
+    dateInput.min = "2010-05-10";
+
+    dateInput.addEventListener("input", () => {
+      const value = dateInput.value;
+
+      if (!value) {
+        showResult(dateResult, "");
+        return;
+      }
+
+      const [year, month, day] = value.split("-").map(Number);
+      const selectedDate = new Date(year, month - 1, day, 0, 0, 0);
+
+      if (selectedDate < startDate) {
+        showResult(
+          dateResult,
+          "لا يمكن التحويل إلى تاريخ يسبق 10 ماي 2010.",
+          true
+        );
+        return;
+      }
+
+      const elapsedDays =
+        (selectedDate.getTime() - startDate.getTime()) /
+        millisecondsPerDay;
+
+      showResult(
+        dateResult,
+        `${(elapsedDays * 0.001).toFixed(3)} مليون سنة في الماضي`
+      );
+    });
+
+    millionsInput.addEventListener("input", () => {
+      const rawValue = millionsInput.value.trim();
+
+      if (!rawValue) {
+        showResult(millionsResult, "");
+        return;
+      }
+
+      const validFormat = /^\d+(?:[.,]\d{1,3})?$/.test(rawValue);
+
+      if (!validFormat) {
+        showResult(
+          millionsResult,
+          "أدخل رقمًا صحيحًا أو قيمة لا تتجاوز 3 خانات بعد الفاصلة.",
+          true
+        );
+        return;
+      }
+
+      const millions = Number(rawValue.replace(",", "."));
+
+      if (!Number.isFinite(millions) || millions < 0) {
+        showResult(
+          millionsResult,
+          "أدخل قيمة صحيحة لا تقل عن صفر.",
+          true
+        );
+        return;
+      }
+
+      const elapsedDays = Math.round(millions * 1000);
+      const convertedDate = new Date(
+        startDate.getTime() + elapsedDays * millisecondsPerDay
+      );
+
+      if (!Number.isFinite(convertedDate.getTime())) {
+        showResult(
+          millionsResult,
+          "القيمة المدخلة أكبر من النطاق الذي يمكن تحويله.",
+          true
+        );
+        return;
+      }
+
+      const formattedDate = new Intl.DateTimeFormat("ar", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      }).format(convertedDate);
+
+      const roundedMillions = (elapsedDays * 0.001).toFixed(3);
+
+      showResult(
+        millionsResult,
+        `${roundedMillions} مليون سنة تقابل التاريخ: ${formattedDate}`
+      );
+    });
+
+    // تعبئة تاريخ اليوم في المحوّل وإظهار النتيجة مباشرة.
+    const currentTime = new Date();
+    const today = new Date(
+      currentTime.getFullYear(),
+      currentTime.getMonth(),
+      currentTime.getDate()
+    );
+
+    if (today >= startDate) {
+      dateInput.value = [
+        today.getFullYear(),
+        String(today.getMonth() + 1).padStart(2, "0"),
+        String(today.getDate()).padStart(2, "0")
+      ].join("-");
+
+      dateInput.dispatchEvent(new Event("input"));
+    }
+
+    updateClocks();
+    setInterval(updateClocks, 1000);
+  </script>
+
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>
